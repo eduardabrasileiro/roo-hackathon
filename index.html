@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<style>
+body {
+font-family: Arial, sans-serif;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+height: 100vh;
+margin: 0;
+background: linear-gradient(135deg, #6a11cb, #2575fc);
+color: white;
+text-align: center;
+}
+h1 {
+font-size: 2.5rem;
+margin-bottom: 1rem;
+}
+.btn {
+padding: 10px 20px;
+margin: 8px;
+font-size: 1rem;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+background: white;
+color: #2575fc;
+font-weight: bold;
+}
+.confetti-piece {
+position: fixed;
+width: 8px;
+height: 14px;
+opacity: 0.9;
+animation: fall linear forwards;
+border-radius: 2px;
+}
+@keyframes fall {
+to {
+transform: translateY(110vh) rotate(720deg);
+opacity: 0.9;
+}
+}
+</style>
+</head>
+<body>
+<h1>Welcome to Roo Code Hackathon</h1>
+<button class="btn" onclick="celebrate()">Celebrate 🎉</button>
+<button class="btn" onclick="showDateTime()">Show Date & Time</button>
+<p id="datetime"></p>
+<p><em>
+
+<script>
+function celebrate() {
+for (let i = 0; i < 100; i++) {
+const piece = document.createElement("div");
+piece.classList.add("confetti-piece");
+piece.style.left = Math.random() * 100 + "vw";
+piece.style.top = "-10px";
+piece.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+piece.style.animationDuration = 2 + Math.random() * 3 + "s";
+piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+document.body.appendChild(piece);
+setTimeout(() => piece.remove(), 5000);
+}
+}
+
+
+function showDateTime() {
+document.getElementById("datetime").innerText = new Date().toLocaleString();
+}
+</script>
+</body>
+</html>
